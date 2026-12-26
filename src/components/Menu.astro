@@ -1,0 +1,134 @@
+---
+import { PANCAKE_BEST_SELLERS, PANCAKE_SEASONAL, COFFEE_AND_DRINKS } from '../data/site';
+---
+
+<section id="menu" class="py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Section Header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-[family-name:var(--font-script)] text-2xl font-bold text-peach-deep">
+        Fresh off the griddle
+      </p>
+      <h2 class="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold text-espresso sm:text-4xl">
+        Mini Pancakes &amp; Drinks
+      </h2>
+      <p class="mt-3 text-base text-cocoa">
+        Every <strong>10-piece Short Stack is $8</strong> — made to order with 100% organic unbleached flour and
+        scratch-made glazes, custard, caramel, chocolate sauce &amp; whipped cream.
+      </p>
+    </div>
+
+    <!-- Mini Pancakes Grid -->
+    <div class="mt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-teal-brand/20 pb-3">
+        <h3 class="font-[family-name:var(--font-display)] text-2xl font-bold text-teal-deep">
+          Pancake Best Sellers
+        </h3>
+        <span class="rounded-full bg-peach-soft px-3.5 py-1 text-sm font-bold text-peach-deep">
+          10 Mini Pancakes • $8
+        </span>
+      </div>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        {
+          PANCAKE_BEST_SELLERS.map((item) => (
+            <article class="flex flex-col justify-between rounded-2xl border border-teal-brand/15 bg-white p-6 shadow-xs transition hover:border-peach-brand/60 hover:shadow-md">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h4 class="font-[family-name:var(--font-display)] text-xl font-bold text-espresso">
+                    {item.name}
+                  </h4>
+                  <span class="shrink-0 font-bold text-teal-deep">{item.price}</span>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-cocoa">{item.description}</p>
+              </div>
+              {item.tag && (
+                <div class="mt-4">
+                  <span class="inline-block rounded-full bg-teal-soft px-3 py-0.5 text-xs font-semibold text-teal-deep">
+                    {item.tag}
+                  </span>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Seasonal Pancake Specials -->
+      <div class="mt-8 rounded-2xl border border-peach-brand/35 bg-peach-soft/60 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-[family-name:var(--font-display)] text-xl font-bold text-espresso">
+            Rotating Seasonal Specials
+          </h3>
+          <span class="text-xs font-semibold tracking-wide text-peach-deep uppercase">
+            Limited Time • $8
+          </span>
+        </div>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {
+            PANCAKE_SEASONAL.map((item) => (
+              <div class="rounded-xl bg-white/90 p-4 shadow-xs">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h4 class="font-semibold text-espresso">{item.name}</h4>
+                  <span class="text-sm font-bold text-peach-deep">{item.price}</span>
+                </div>
+                <p class="mt-1 text-sm text-cocoa">{item.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Coffee & Drinks Split -->
+    <div class="mt-16 grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="overflow-hidden rounded-[2rem] border-4 border-white bg-teal-soft shadow-xl">
+          <img
+            src="/images/drinks-specials.jpg"
+            alt="Iced specialty latte with whipped cream and caramel drizzle, fresh squeezed lemonade, and mini pancakes with candied bacon"
+            width="1024"
+            height="1024"
+            loading="lazy"
+            class="aspect-[4/4] w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <p class="font-[family-name:var(--font-script)] text-2xl font-bold text-peach-deep">
+          Hot, iced &amp; refreshing
+        </p>
+        <h3 class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-teal-deep sm:text-3xl">
+          Coffee &amp; Cold Drinks
+        </h3>
+        <p class="mt-2 text-sm text-cocoa">
+          Seasonal flavors rotate regularly — ask at the window what we’re pouring today!
+        </p>
+
+        <ul class="mt-6 divide-y divide-teal-brand/15 rounded-2xl border border-teal-brand/15 bg-white px-6 shadow-xs">
+          {
+            COFFEE_AND_DRINKS.map((drink) => (
+              <li class="py-4">
+                <div class="flex items-baseline justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold text-espresso">{drink.name}</span>
+                    {drink.tag && (
+                      <span class="rounded-full bg-peach-soft px-2.5 py-0.5 text-xs font-semibold text-peach-deep">
+                        {drink.tag}
+                      </span>
+                    )}
+                  </div>
+                  {drink.price && (
+                    <span class="shrink-0 font-bold text-teal-deep">{drink.price}</span>
+                  )}
+                </div>
+                <p class="mt-1 text-sm text-cocoa">{drink.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

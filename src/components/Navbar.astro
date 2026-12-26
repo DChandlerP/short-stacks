@@ -1,0 +1,102 @@
+---
+import { SITE } from '../data/site';
+
+const navLinks = [
+  { href: '#schedule', label: 'Find Us' },
+  { href: '#menu', label: 'Menu' },
+  { href: '#story', label: 'Our Story' },
+  { href: '#events', label: 'Private Events' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-teal-brand/15 bg-cream/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <!-- Brand -->
+    <a href="#" class="group flex items-center gap-2.5 rounded-xl py-1 pr-2">
+      <!-- Cute mini-pancake stack SVG mark -->
+      <span
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-teal-brand text-white shadow-sm transition-transform duration-200 group-hover:scale-105"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 36 36" class="h-7 w-7" fill="none">
+          <ellipse cx="18" cy="25" rx="11" ry="4" fill="#F29979" />
+          <ellipse cx="18" cy="20" rx="11" ry="4" fill="#FFD1B8" />
+          <ellipse cx="18" cy="15" rx="10.5" ry="3.8" fill="#F29979" />
+          <ellipse cx="18" cy="12" rx="4.5" ry="2" fill="#FFF8F0" />
+          <circle cx="15" cy="15.5" r="1" fill="#2B211E" />
+          <circle cx="21" cy="15.5" r="1" fill="#2B211E" />
+          <path d="M16.5 17.2c.8.8 2.2.8 3 0" stroke="#2B211E" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-[family-name:var(--font-script)] text-3xl font-bold text-peach-deep">
+          {SITE.name}
+        </span>
+        <span class="text-[0.7rem] font-semibold tracking-wider text-teal-deep uppercase">
+          Cafe on Wheels
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary" class="hidden items-center gap-7 md:flex">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-semibold text-cocoa transition-colors hover:text-teal-deep"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="#events"
+        class="inline-flex min-h-11 items-center rounded-full bg-teal-deep px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-brand"
+      >
+        Book an Event
+      </a>
+    </nav>
+
+    <!-- Mobile Navigation (Zero-JS native disclosure) -->
+    <details class="relative md:hidden">
+      <summary
+        class="flex min-h-12 min-w-12 cursor-pointer list-none items-center justify-center rounded-xl border border-teal-brand/25 bg-white text-teal-deep shadow-xs"
+        aria-label="Open menu"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </summary>
+      <nav
+        aria-label="Mobile"
+        class="absolute right-0 mt-2 w-60 rounded-2xl border border-teal-brand/20 bg-white p-3 shadow-xl"
+      >
+        <ul class="flex flex-col gap-1">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="flex min-h-12 items-center rounded-xl px-4 text-base font-semibold text-espresso hover:bg-teal-soft hover:text-teal-deep"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          <li class="mt-2 border-t border-teal-brand/10 pt-2">
+            <a
+              href={SITE.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-deep px-4 text-sm font-semibold text-white hover:bg-teal-brand"
+            >
+              Follow on Facebook
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

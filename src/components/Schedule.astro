@@ -1,0 +1,147 @@
+---
+import { SITE, WEEKLY_SCHEDULE } from '../data/site';
+
+function mapsUrl(address: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+}
+---
+
+<section id="schedule" class="border-y border-teal-brand/15 bg-teal-soft/65 py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="font-[family-name:var(--font-script)] text-2xl font-bold text-peach-deep">
+          Where to find the trailer
+        </p>
+        <h2 class="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold text-espresso sm:text-4xl">
+          This Week’s Schedule
+        </h2>
+        <p class="mt-3 text-base text-cocoa">
+          {SITE.scheduleNote}
+        </p>
+      </div>
+
+      <a
+        href={SITE.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-teal-deep shadow-sm ring-1 ring-teal-brand/25 transition hover:bg-teal-deep hover:text-white"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 22v-8h3l1-4h-4V7.5c0-1.03.5-2 2-2h2V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7V10H7v4h3v8h3Z" />
+        </svg>
+        Live Updates on Facebook
+      </a>
+    </div>
+
+    <!-- Important Sell-Out Banner -->
+    <div
+      class="mt-8 flex items-start gap-3.5 rounded-2xl border border-peach-brand/45 bg-peach-soft/90 p-4 sm:items-center sm:px-6"
+    >
+      <span
+        class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-peach-deep text-white sm:mt-0"
+        aria-hidden="true"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </span>
+      <p class="text-sm text-espresso sm:text-base">
+        <strong class="font-semibold">Heads up before you drive over:</strong> {SITE.sellOutNote}
+      </p>
+    </div>
+
+    <!-- Schedule Cards -->
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        WEEKLY_SCHEDULE.map((stop) => {
+          const isOpen = stop.status === 'open';
+          const isPrivate = stop.status === 'private';
+
+          return (
+            <article
+              class:list={[
+                'flex flex-col justify-between rounded-2xl border p-5 transition',
+                isOpen
+                  ? 'border-teal-brand/25 bg-white shadow-sm hover:shadow-md'
+                  : isPrivate
+                    ? 'border-peach-brand/40 bg-white/80'
+                    : 'border-teal-brand/10 bg-white/50',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-[family-name:var(--font-display)] text-xl font-bold text-espresso">
+                    {stop.day}
+                  </h3>
+                  <span
+                    class:list={[
+                      'rounded-full px-3 py-1 text-xs font-semibold',
+                      isOpen
+                        ? 'bg-teal-soft text-teal-deep'
+                        : isPrivate
+                          ? 'bg-peach-soft text-peach-deep'
+                          : 'bg-stone-100 text-cocoa',
+                    ]}
+                  >
+                    {stop.date}
+                  </span>
+                </div>
+
+                {stop.location && (
+                  <p class="mt-3 text-base font-semibold text-espresso">{stop.location}</p>
+                )}
+
+                {stop.hours && (
+                  <p class="mt-1 flex items-center gap-1.5 text-sm font-medium text-teal-deep">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    {stop.hours}
+                  </p>
+                )}
+
+                {stop.address && (
+                  <p class="mt-1.5 text-sm text-cocoa">{stop.address}</p>
+                )}
+
+                {stop.note && (
+                  <p class="mt-2 text-sm text-cocoa/90 italic">{stop.note}</p>
+                )}
+              </div>
+
+              {stop.address && (
+                <div class="mt-4 border-t border-teal-brand/10 pt-3">
+                  <a
+                    href={mapsUrl(stop.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:text-peach-deep"
+                  >
+                    Get Directions
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )}
+
+              {!stop.address && (
+                <div class="mt-4 border-t border-teal-brand/10 pt-3">
+                  <a
+                    href="#events"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-peach-deep hover:text-teal-deep"
+                  >
+                    Inquire for Private Event
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
